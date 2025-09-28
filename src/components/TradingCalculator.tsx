@@ -352,7 +352,7 @@ export default function TradingCalculator() {
             </div>
           ) : (
             <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-              Enter your trading parameters and click "Calculate Trade Plan" to see results.
+              Enter your trading parameters and click &ldquo;Calculate Trade Plan&rdquo; to see results.
             </div>
           )}
         </div>

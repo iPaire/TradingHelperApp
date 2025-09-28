@@ -552,7 +552,7 @@ export default function StopLossCalculator() {
                 Ready to Generate Your Trade Plan
               </p>
               <p className="text-gray-400 dark:text-gray-500 text-sm">
-                Enter your trading parameters and click "Generate Trade Plan" to see detailed analysis
+                Enter your trading parameters and click &ldquo;Generate Trade Plan&rdquo; to see detailed analysis
               </p>
             </div>
           )}

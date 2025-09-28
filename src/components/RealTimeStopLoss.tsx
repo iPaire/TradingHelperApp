@@ -454,7 +454,7 @@ export default function RealTimeStopLoss() {
     } else {
       const prices = priceHistory.map(p => p.price);
       // Include current price, entry price and stop loss in range calculation
-      const currentPrice = currentData?.currentPrice || (prices.length > 0 ? prices[prices.length - 1].price : entryPrice);
+      const currentPrice = currentData?.currentPrice || (prices.length > 0 ? prices[prices.length - 1] : entryPrice);
       const baseMin = Math.min(...prices, stopLossPrice, currentPrice, entryPrice);
       const baseMax = Math.max(...prices, entryPrice, currentPrice, stopLossPrice);
 
@@ -534,10 +534,10 @@ export default function RealTimeStopLoss() {
       const candleWidth = Math.max(2, Math.min(8, chartWidth / candleHistory.length * 0.8));
 
       // Batch drawing operations
-      const greenWicks = [];
-      const redWicks = [];
-      const greenBodies = [];
-      const redBodies = [];
+      const greenWicks: Array<{x: number, highY: number, lowY: number}> = [];
+      const redWicks: Array<{x: number, highY: number, lowY: number}> = [];
+      const greenBodies: Array<{x: number, bodyY: number, bodyHeight: number, candleWidth: number}> = [];
+      const redBodies: Array<{x: number, bodyY: number, bodyHeight: number, candleWidth: number}> = [];
 
       candleHistory.forEach((candle, index) => {
         const x = padding + (index / (candleHistory.length - 1)) * chartWidth;
